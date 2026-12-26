@@ -1,0 +1,8 @@
+server:
+  address: 127.0.0.1
+
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${CERTIFICATE_DB_PORT:5432}/${CERTIFICATE_DB_NAME:course_certificates}
+    username: ${CERTIFICATE_DB_USER:course_certificates}
+    password: ${CERTIFICATE_DB_PASSWORD}

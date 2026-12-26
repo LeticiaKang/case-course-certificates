@@ -4,7 +4,7 @@
 
 실무에서 경험한 동시 요청과 장애 복구 문제를 가상의 교육기관 사례로 재구성한 개인 프로젝트입니다. 계약과 수료자 데이터는 예제용으로 설계합니다.
 
-> 설계 단계입니다. 아래 내용은 구현 목표와 테스트 기준입니다.
+> 초기 개발 환경을 구성했습니다. 아래 발급 시나리오는 구현 목표와 테스트 기준입니다.
 
 ## 대표 시나리오
 
@@ -19,9 +19,9 @@
 
 MVP에서는 PostgreSQL의 고유 제약으로 기관별 월 계약을 최대 한 건으로 제한합니다. 계약은 다음 달에 새 행으로 갱신하고, 이미 접수한 발급의 완료와 취소는 최초 계약에서 정산합니다. [계약 모델 결정](./docs/adr/ADR-002-monthly-contract-model.md)
 
-- [백엔드](./backend/) · 발급 접수, 한도 예약, 비동기 처리 흐름
-- [로컬 인프라](./infrastructure/) · PostgreSQL과 Flyway 구성 계획, 작업 전달 후보
+- [백엔드](./backend/) · Spring Boot 빌드와 패키지 구성
+- [로컬 실행](./infrastructure/) · PostgreSQL 기동과 Spring Boot 실행 방법
 - [설계 문서](./docs/README.md) · 요구사항, 배포 대안, 확정 기술 스택과 의사결정 기록
-- [통합 테스트 계획](./tests/) · 동시 요청, 중복 처리, 최종 취소 검증
+- [테스트](./tests/) · 기동 시험과 후속 발급 검증 계획
 
 [Engineering Portfolio](https://github.com/LeticiaKang/engineering-portfolio)

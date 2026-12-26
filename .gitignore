@@ -1,0 +1,6 @@
+/.gradle/
+/backend/.gradle/
+/backend/build/
+/.env
+/backend/.env
+/infrastructure/.env
