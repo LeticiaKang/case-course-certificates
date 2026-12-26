@@ -13,13 +13,15 @@
 | 두 담당자가 각각 2장씩 신청 | 한 요청만 전부 접수하고 다른 요청은 한도 부족으로 거절합니다. |
 | DB 커밋 직후 메시지 발행 실패 | 접수 내역과 2건의 예약을 유지합니다. |
 | 발행 재시도와 메시지 중복 수신 | 수료자별로 같은 발급 ID를 재사용합니다. |
-| PDF 생성 완료 | 유효한 수료증 2장, 사용 2건, 예약 0건이 남습니다. |
+| PDF 생성 완료 | 유효한 수료증 2장이 남고 사용량은 2건 증가하며 예약은 0건이 됩니다. |
 
 ## 설계와 검증
 
-- [백엔드](./backend/) · Spring Boot와 MyBatis를 이용한 접수, 한도 예약, 비동기 처리
-- [로컬 인프라](./infrastructure/) · PostgreSQL, Redis Streams, Flyway 구성 계획
-- [설계 노트](./docs/) · 커밋 경계와 실패 시 상태 전이
+MVP에서는 PostgreSQL의 고유 제약으로 기관별 월 계약을 최대 한 건으로 제한합니다. 계약은 다음 달에 새 행으로 갱신하고, 이미 접수한 발급의 완료와 취소는 최초 계약에서 정산합니다. [계약 모델 결정](./docs/adr/ADR-002-monthly-contract-model.md)
+
+- [백엔드](./backend/) · 발급 접수, 한도 예약, 비동기 처리 흐름
+- [로컬 인프라](./infrastructure/) · PostgreSQL과 Flyway 구성 계획, 작업 전달 후보
+- [설계 문서](./docs/README.md) · 요구사항, 배포 대안, 확정 기술 스택과 의사결정 기록
 - [통합 테스트 계획](./tests/) · 동시 요청, 중복 처리, 최종 취소 검증
 
 [Engineering Portfolio](https://github.com/LeticiaKang/engineering-portfolio)
